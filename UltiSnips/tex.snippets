@@ -1,3 +1,11 @@
+snippet \DeclareAcronym "declare acronym" bp
+\DeclareAcronym{${1:name}}
+  short = ${2:$1},
+  long  = ${3:long}$4
+}
+$0
+endsnippet
+
 snippet unv "add negative vertical space"
 \vspace{-${1:2mm}}$0
 endsnippet

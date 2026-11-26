@@ -1,7 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-    branch = "master",
-    -- branch = "main",
+	branch = "main",
+	lazy = false,
 	priority = 60,
 	build = function()
 		vim.cmd(":TSUpdate")
@@ -10,56 +10,37 @@ return {
 		vim.api.nvim_set_keymap("n", "<Leader>uT", "<CMD>TSUpdate<CR>", { desc = "Restart TreeSitter" })
 	end,
 	config = function()
-		require("nvim-treesitter.configs").setup({
-			ensure_installed = {
-				"lua",
+		local ts = require("nvim-treesitter")
+
+		ts.install({
+			"python",
+			"lua",
+			"vim",
+			"vimdoc",
+			"query",
+			"bash",
+			"json",
+			"yaml",
+			"toml",
+			"markdown",
+		})
+
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = {
 				"python",
+				"lua",
 				"vim",
+				"vimdoc",
+				"query",
 				"bash",
-				"fish",
-				"cmake",
-				"cpp",
-				"julia",
-				"diff",
-				"dot",
-				"gitcommit",
-				"gitattributes",
-				"gitignore",
-				"latex", -- conflicts with pears
-				"make",
-				"markdown",
-				"mermaid",
-				"rst",
-                "snakemake",
-				"toml",
+				"json",
 				"yaml",
+				"toml",
+				"markdown",
 			},
-			-- ignore_install = { 'latex' }, -- List of parsers to ignore installing
-			highlight = {
-				enable = true,
-				disable = {
-					"cpp",
-					"rust",
-					"latex",
-				}, -- list of language that will be disabled
-				-- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-				-- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-				-- Using this option may slow down your editor, and you may see some duplicate highlights.
-				-- Instead of true it can also be a list of languages
-				additional_vim_regex_highlighting = false,
-			},
-			indent = {
-				enable = false,
-			},
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "<Leader>vn",
-					node_incremental = "<Leader>vn",
-					scope_incremental = "<Leader>vc",
-					node_decremental = "<Leader>vm",
-				},
-			},
+			callback = function()
+				vim.treesitter.start()
+			end,
 		})
 	end,
 }

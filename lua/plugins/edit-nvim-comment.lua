@@ -33,5 +33,8 @@ return {
                 block = '<Leader>b',
             },
         }
+
+        local ft = require('Comment.ft')
+        ft.conf = '# %s'
     end
 }

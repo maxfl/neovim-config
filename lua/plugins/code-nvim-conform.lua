@@ -9,7 +9,11 @@ return {
 				lua = { "stylua" },
 				-- Conform will run multiple formatters sequentially
 				-- python = { "isort", "black" },
-				python = { "isort", "black", "docformatter" },
+				python = {
+                    "isort",
+                    "black",
+                    "docformatter"
+				},
 				snakemake = { "isort", "snakefmt" },
 				sh = { "beautysh" },
 				bash = { "beautysh" },

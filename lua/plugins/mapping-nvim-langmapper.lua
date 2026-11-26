@@ -1,6 +1,6 @@
 return {
 	"Wansmer/langmapper.nvim",
-    enabled = false,
+	enabled = true,
 	lazy = false,
 	priority = 1, -- High priority is needed if you will use `autoremap()`
 	setup = function()
@@ -23,6 +23,8 @@ return {
 		}, ",")
 	end,
 	config = function()
-		require("langmapper").setup({})
+		require("langmapper").setup({
+			use_layouts = { "ru" },
+		})
 	end,
 }

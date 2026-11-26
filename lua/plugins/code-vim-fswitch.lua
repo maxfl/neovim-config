@@ -4,6 +4,9 @@ return {
         vim.cmd[[
             au! BufEnter *.cpp,*.c,*.C,*.cxx,*.cc,*.CC let b:fswitchdst = 'hpp,h,H,hh,HH,hxx' | exe "let b:fswitchlocs = '../inc,../include".",../".expand("%:h:h:t")."'"
             au! BufEnter *.hpp,*.h,*.H,*.hh,*.HH,*.hxx let b:fswitchdst = 'cpp,c,C,cc,CC,cxx' | let b:fswitchlocs = '../src'
+            au! BufEnter *.py let b:fswitchdst = 'pyx' | let b:fswitchlocs = './'
+            au! BufEnter *.pyx let b:fswitchdst = 'pxd' | let b:fswitchlocs = './'
+            au! BufEnter *.pxd let b:fswitchdst = 'pyx' | let b:fswitchlocs = './'
         ]]
 
         local map = vim.api.nvim_set_keymap

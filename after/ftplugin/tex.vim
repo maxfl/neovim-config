@@ -12,6 +12,7 @@ setlocal shiftwidth=2
 "setlocal textwidth=100
 setlocal matchpairs+=$:$
 setlocal wrap
+setlocal iskeyword-=,
 cnoremap <buffer> <C-Space> \_s\+
 
 if exists("loaded_matchit")

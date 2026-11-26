@@ -47,6 +47,7 @@ return {
 				{ "<Leader>]k", "<CMD>Telescope keymaps<CR>", desc = "keymaps" },
 				{ "<Leader>]o", "<CMD>Telescope oldfiles<CR>", desc = "old files" },
 				{ "<Leader>]p", "<CMD>Telescope projects<CR>", desc = "projects" },
+				{ "<Leader>]r", "<CMD>Telescope registers<CR>", desc = "smart_open" },
 				{ "<Leader>]s", "<CMD>Telescope smart_open<CR>", desc = "smart_open" },
 				{ "<Leader>]t", "<CMD>Telescope<CR>", desc = "telescope" },
 				{ "<Leader>]]", "<CMD>Telescope<CR>", desc = "telescope" },

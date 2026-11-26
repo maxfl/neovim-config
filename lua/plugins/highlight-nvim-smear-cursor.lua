@@ -1,8 +1,8 @@
 return {
 	"sphamba/smear-cursor.nvim",
 	opts = {
-        stiffness = 0.4,
-        trailing_stiffness = 0.2,
+        stiffness = 0.20,
+        trailing_stiffness = 0.15,
 
 		-- Smear cursor when switching buffers or windows.
 		smear_between_buffers = true,
