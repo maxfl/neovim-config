@@ -73,6 +73,6 @@ return {
 		local opts = {}
 		map("n", "<M-->", "<CMD>tabprev<CR>", opts)
 		map("n", "<M-=>", "<CMD>tabnext<CR>", opts)
-		map("n", "<M-+>", "<CMD>tabnew<CR>", opts)
+		map("n", "<M-S-+>", "<CMD>tabnew<CR>", opts)
 	end,
 }

@@ -1,6 +1,7 @@
 local map = vim.api.nvim_set_keymap
 local set = vim.opt
 local noremap = { noremap = true }
+local noremap_silent = { noremap = true, silent = true }
 local emptyopts = {}
 vim.g["&packpath"] = vim.g["&runtimepath"]
 
@@ -180,26 +181,26 @@ vim.keymap.set("n", "<leader>du", "<CMD>diffupdate<CR>", { silent = true })
 
 -- Clipboard mappings
 -- Make x, d and dd delete with no register
-map("n", "x", '"_x', noremap)
-map("x", "x", '"_x', noremap)
-map("n", "d", '"_d', noremap)
-map("x", "d", '"_d', noremap)
-map("n", "dd", '"_dd', noremap)
-map("n", "ч", '"_x', noremap)
-map("x", "ч", '"_x', noremap)
-map("n", "в", '"_d', noremap)
-map("x", "в", '"_d', noremap)
-map("n", "вв", '"_dd', noremap)
+map("n", "x", '"_x', noremap_silent)
+map("x", "x", '"_x', noremap_silent)
+map("n", "d", '"_d', noremap_silent)
+map("x", "d", '"_d', noremap_silent)
+map("n", "dd", '"_dd', noremap_silent)
+map("n", "ч", '"_x', noremap_silent)
+map("x", "ч", '"_x', noremap_silent)
+map("n", "в", '"_d', noremap_silent)
+map("x", "в", '"_d', noremap_silent)
+map("n", "вв", '"_dd', noremap_silent)
 
 -- use m (move) for deleting with register
-map("n", "m", "d", noremap)
-map("x", "m", "d", noremap)
-map("n", "mm", "dd", noremap)
-map("n", "gm", "m", noremap)
-map("n", "ь", "d", noremap)
-map("x", "ь", "d", noremap)
-map("n", "ьь", "dd", noremap)
-map("n", "пь", "m", noremap)
+map("n", "m", "d", noremap_silent)
+map("x", "m", "d", noremap_silent)
+map("n", "mm", "dd", noremap_silent)
+map("n", "gm", "m", noremap_silent)
+map("n", "ь", "d", noremap_silent)
+map("x", "ь", "d", noremap_silent)
+map("n", "ьь", "dd", noremap_silent)
+map("n", "пь", "m", noremap_silent)
 
 -- yank mouse selection
 map("v", "<LeftRelease>", '"*ygv', emptyopts)
@@ -209,23 +210,25 @@ local expr = { noremap = true, expr = true }
 map("n", "viy", [['`['.strpart(getregtype(), 0, 1).'`]']], expr)
 
 -- Motions
-map("x", ">", ">gv", noremap)
-map("x", "<", "<gv", noremap)
+map("x", ">", ">gv", noremap_silent)
+map("x", "<", "<gv", noremap_silent)
 
-vim.keymap.set({ "n" }, "^", "g^", noremap)
-vim.keymap.set({ "n" }, "$", "g$", noremap)
-vim.keymap.set({ "n" }, "0", "g0", noremap)
-vim.keymap.set({ "n" }, "g0", "0", noremap)
-vim.keymap.set({ "n" }, "g^", "^", noremap)
-vim.keymap.set({ "n" }, "g$", "$", noremap)
-vim.keymap.set({ "n", "x" }, "j", "gj", noremap)
-vim.keymap.set({ "n", "x" }, "k", "gk", noremap)
-vim.keymap.set({ "n", "x" }, "gj", "j", noremap)
-vim.keymap.set({ "n", "x" }, "gk", "k", noremap)
-vim.keymap.set({ "n", "x" }, "о", "gj", noremap)
-vim.keymap.set({ "n", "x" }, "л", "gk", noremap)
-vim.keymap.set({ "n", "x" }, "по", "j", noremap)
-vim.keymap.set({ "n", "x" }, "пл", "k", noremap)
+vim.keymap.set({ "n" }, "^", "g^", noremap_silent)
+vim.keymap.set({ "n" }, "$", "g$", noremap_silent)
+vim.keymap.set({ "n" }, "0", "g0", noremap_silent)
+vim.keymap.set({ "n" }, "g0", "0", noremap_silent)
+vim.keymap.set({ "n" }, "g^", "^", noremap_silent)
+vim.keymap.set({ "n" }, "g$", "$", noremap_silent)
+vim.keymap.set({ "n", "x" }, "j", "gj", noremap_silent)
+vim.keymap.set({ "n", "x" }, "k", "gk", noremap_silent)
+vim.keymap.set({ "n", "x" }, "gj", "j", noremap_silent)
+vim.keymap.set({ "n", "x" }, "gk", "k", noremap_silent)
+vim.keymap.set({ "n", "x" }, "о", "gj", noremap_silent)
+vim.keymap.set({ "n", "x" }, "л", "gk", noremap_silent)
+vim.keymap.set({ "n", "x" }, "по", "j", noremap_silent)
+vim.keymap.set({ "n", "x" }, "пл", "k", noremap_silent)
+
+vim.keymap.set({"n"}, "o", "g$a<CR>", noremap_silent)
 
 -- Pairs
 map("i", "<M-Space>", "<Space><Space><Left>", noremap) -- make space before and after
