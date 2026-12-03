@@ -264,6 +264,16 @@ map("n", "<Leader>!S", [[':saveas! '.expand("%:h")]], expr)
 map("n", "<Leader>!w", [[':write! '.expand("%")]], expr)
 map("n", "<Leader>!W", [[':write! '.expand("%:h")]], expr)
 
+-- command line
+map("c", "<c-h>", "<left>", noremap)
+map("c", "<c-j>", "<down>", noremap)
+map("c", "<c-k>", "<up>", noremap)
+map("c", "<c-l>", "<right>", noremap)
+map("c", "<c-a>", "<home>", noremap)
+map("c", "<c-e>", "<end>", noremap)
+map("c", "<c-x>", "<del>", noremap)
+map("c", "<c-d>", "<bs>", noremap)
+
 -- Shell
 -- vim.env.SHLVL = tostring(vim.env.SHLVL and vim.env.SHLVL - 1 or 0) -- Reduce SHLVL
 
