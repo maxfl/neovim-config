@@ -15,6 +15,9 @@ setlocal wrap
 setlocal iskeyword-=,
 cnoremap <buffer> <C-Space> \_s\+
 
+" patch legacy style
+hi texItalStyle gui=italic cterm=italic
+
 if exists("loaded_matchit")
     if has('b:match_words')
         let b:match_words.=',\\begin\s*\({\a\+\*\=}\):\\end\s*\1'

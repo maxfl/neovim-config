@@ -143,7 +143,7 @@ return {
                         \       'linewise' : 1,
                         \       'input'   : ['e'],
                         \       'indentkeys-' : '{,},0{,0}',
-                        \       'autoindent' : 2
+                        \       'autoindent' : 0
                         \   },
                         \   {
                         \       'buns'    : ['\\\a\+\(\*\?\|<[^>]*>\){', '}'],

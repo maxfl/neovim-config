@@ -38,6 +38,10 @@ return {
 							cmd = "<CMD>IBLToggle<CR>",
 						},
 						{
+							name = "Toggle indent blank line s&cope",
+							cmd = "<CMD>IBLToggleScope<CR>",
+						},
+						{
 							name = "Disable lualine",
 							cmd = function()
 								require("lualine").hide({ unhide = true })
