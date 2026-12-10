@@ -138,7 +138,6 @@ vim.cmd([[
     augroup END
 ]])
 
-map("n", "<C-L>", "<CMD>nohlsearch<CR><CMD>diffupdate<CR><C-L>", { silent = true, noremap = true })
 
 -- paths
 -- set path={'.', '../include', '../inc', '/usr/include'}
@@ -237,7 +236,7 @@ map("i", "<M-BS>", "<BS><Del>", noremap) -- remove symbol before and after
 
 -- Commands
 -- Disable ex mode
-map("n", "Q", "<nop>", noremap)
+-- map("n", "Q", "<nop>", noremap)
 map("i", "<T-F12>", "<nop>", noremap)
 map("i", "<F12>", "<nop>", noremap)
 
