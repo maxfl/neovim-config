@@ -138,6 +138,7 @@ vim.cmd([[
     augroup END
 ]])
 
+map("n", "<C-S-l>", "<CMD>nohlsearch<CR>", { silent = true, noremap = true })
 
 -- paths
 -- set path={'.', '../include', '../inc', '/usr/include'}

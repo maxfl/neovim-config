@@ -1,16 +1,17 @@
 return {
 	"nvim-focus/focus.nvim",
-	-- 'willothy/focus.nvim',
+    enabled = true,
 	config = function()
 		require("focus").setup({
 			enable = true,
+            commands = true,
 			ui = {
 				relativenumber = true,
 				hybridnumber = true,
 				absolutenumber_unfocussed = true,
 				cursorline = false,
 				signcolumn = false,
-				winhighlight = true,
+				winhighlight = false,
 			},
 			autoresize = {
 				enable = false,
