@@ -4,6 +4,7 @@
 return {
     "lukas-reineke/indent-blankline.nvim",
 	dependencies = "nvim-treesitter/nvim-treesitter",
+    enabled = false,
     config = function()
         require("ibl").setup({
             enabled = true,

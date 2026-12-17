@@ -51,7 +51,7 @@ set.switchbuf = { "useopen", "usetab", "newtab" }
 set.number = true
 set.relativenumber = true
 set.signcolumn = "yes"
-
+-- set.guicursor = "n-v-c-sm:hor80,i-ci-ve:ver25,r-cr-o:hor20,t:block-blinkon500-blinkoff500-TermCursor"
 -- set.fillchars:append {vert='│', fold='—', stlnc='_'}
 set.fillchars:append({ vert = "┊" })
 set.listchars:append({ eol = "↪", multispace = "_", leadmultispace = " " })

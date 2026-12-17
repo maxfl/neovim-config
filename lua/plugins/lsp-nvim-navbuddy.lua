@@ -1,6 +1,5 @@
 return {
 	-- "SmiteshP/nvim-navbuddy",
-	-- "hasansujon786/nvim-navbuddy",
     "starbaser/nvim-navbuddy",
 	dependencies = {
 		"neovim/nvim-lspconfig",
