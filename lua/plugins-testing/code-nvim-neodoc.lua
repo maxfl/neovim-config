@@ -3,11 +3,12 @@
 
 return {
 	"sunnytamang/neodoc.nvim",
-    ft = "python",
+	ft = "python",
+    cmd = "NeoDocGenerate",
 	keys = {
 		{
 			"<leader>ud",
-            "<CMD>NeoDocGenerate<CR>",
+			"<CMD>NeoDocGenerate<CR>",
 			desc = "Generage docstring",
 		},
 	},
@@ -19,4 +20,3 @@ return {
 		})
 	end,
 }
-

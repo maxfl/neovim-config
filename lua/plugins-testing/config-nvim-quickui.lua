@@ -1,6 +1,6 @@
 return {
 	"mjmjm0101/quickui.nvim",
-	lazy = false,
+	keys = {"<F9>"},
 	config = function()
 		require("quickui").setup({
 			keymap = "<F9>", -- toggle the menubar

@@ -1,5 +1,19 @@
 return {
 	"stevearc/conform.nvim",
+	keys = {
+		{
+			"<Leader>uf",
+			function()
+				require("conform").format()
+			end,
+			desc = "format buffer (conform)",
+		},
+		{
+			"<Leader>uF",
+			vim.cmd.ConformInfo,
+			desc = "conform info",
+		},
+	},
 	config = function()
 		local util = require("conform.util")
 
@@ -10,9 +24,9 @@ return {
 				-- Conform will run multiple formatters sequentially
 				-- python = { "isort", "black" },
 				python = {
-                    "isort",
-                    "black",
-                    "docformatter"
+					"isort",
+					"black",
+					"docformatter",
 				},
 				snakemake = { "isort", "snakefmt" },
 				sh = { "beautysh" },
@@ -67,25 +81,5 @@ return {
 				},
 			},
 		})
-		pcall(function()
-			require("which-key").add({
-				{
-					"<Leader>u",
-					group = "utils",
-				},
-				{
-					"<Leader>uf",
-					function()
-						require("conform").format()
-					end,
-					desc = "format buffer (conform)",
-				},
-				{
-					"<Leader>uF",
-					vim.cmd.ConformInfo,
-					desc = "conform info",
-				},
-			})
-		end)
 	end,
 }

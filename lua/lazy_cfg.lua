@@ -12,7 +12,14 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 local lazy = require("lazy")
-lazy.setup("plugins", {
+lazy.setup({
+	spec = {
+		{ import = "plugins" },
+		{ import = "plugins-testing" },
+		{ import = "plugins" },
+		{ import = "plugins" },
+		{ import = "plugins" },
+	},
 	concurrency = 8,
 })
 
@@ -21,10 +28,3 @@ pcall(function()
 		{ "<leader>p", "<CMD>Lazy<CR>", desc = "plugins" },
 	})
 end)
-
--- pcall(function()
--- 	require("langmapper").automapping({
---         global = true,
---         buffer = true
--- 	})
--- end)
