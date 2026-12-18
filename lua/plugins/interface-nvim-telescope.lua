@@ -44,7 +44,6 @@ return {
 				{ "<Leader>]g", "<CMD>Telescope live_grep<CR>", desc = "live_grep" },
 				{ "<Leader>]h", "<CMD>Telescope heading<CR>", desc = "heading" },
 				{ "<Leader>]i", "<CMD>Telescope import<CR>", desc = "import" }, -- extension
-				{ "<Leader>]k", "<CMD>Telescope keymaps<CR>", desc = "keymaps" },
 				{ "<Leader>]o", "<CMD>Telescope oldfiles<CR>", desc = "old files" },
 				{ "<Leader>]r", "<CMD>Telescope registers<CR>", desc = "smart_open" },
 				{ "<Leader>]s", "<CMD>Telescope smart_open<CR>", desc = "smart_open" },
