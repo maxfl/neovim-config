@@ -1,6 +1,11 @@
 return {
 	{
 		"ChuufMaster/markdown-toc",
+        ft = "markdown",
+        cmd = {
+            "GenerateTOC",
+            "DeleteTOC",
+        },
 		opts = {
 
 			-- The heading level to match (i.e the number of "#"s to match to) max 6

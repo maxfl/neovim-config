@@ -1,3 +1,3 @@
 return {
-    'raivivek/vim-snakemake'
+    'raivivek/vim-snakemake',
 }

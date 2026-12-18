@@ -1,14 +1,14 @@
 return {
-    "mason-org/mason.nvim",
-    config = function()
-        require("mason").setup()
-
-		pcall(function()
-			require("which-key").add({
-				{ "<Leader>]m", "<CMD>Mason<CR>", desc = "mason: LSP/Linter/Formatter" },
-			})
-		end)
-    end
+	"mason-org/mason.nvim",
+	cmd = {
+		"Mason",
+		"MasonUpdate",
+		"MasonInstall",
+	},
+	keys = {
+		{ "<Leader>]m", "<CMD>Mason<CR>", desc = "mason: LSP/Linter/Formatter" },
+	},
+	config = true,
 }
 -- 'clangd',
 -- 'cmake',
@@ -16,4 +16,3 @@ return {
 -- 'fish_lsp',
 -- 'texlab',
 -- 'lua_ls'
-

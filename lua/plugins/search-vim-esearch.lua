@@ -1,7 +1,8 @@
 return {
 	-- 'eugen0329/vim-esearch', -- original
 	-- "mario-amazing/vim-esearch", -- fork
-    'maxfl/vim-esearch', -- my fork
+	"maxfl/vim-esearch", -- my fork
+	keys = { "<Leader>ff" },
 	config = function()
 		vim.g.esearch = {
 			root_markers = {},

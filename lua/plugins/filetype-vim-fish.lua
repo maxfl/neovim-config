@@ -1,3 +1,4 @@
 return {
-    'ferreum/vim-fish'
+	"ferreum/vim-fish",
+	ft = "fish",
 }

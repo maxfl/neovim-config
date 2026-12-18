@@ -1,12 +1,16 @@
 return {
 	-- "SmiteshP/nvim-navbuddy",
-    "starbaser/nvim-navbuddy",
+	"starbaser/nvim-navbuddy",
 	dependencies = {
 		"neovim/nvim-lspconfig",
 		"SmiteshP/nvim-navic",
 		"MunifTanjim/nui.nvim",
 		-- "numToStr/Comment.nvim",        -- Optional
-		"nvim-telescope/telescope.nvim", -- Optional
+		-- "nvim-telescope/telescope.nvim", -- Optional
+	},
+    cmd = "Navbddy",
+	keys = {
+		{ "<leader>un", "<CMD>Navbuddy<CR>", desc = "navbuddy" },
 	},
 	config = function()
 		local navbuddy = require("nvim-navbuddy")
@@ -17,12 +21,5 @@ return {
 				preference = nil, -- list of lsp server names in order of preference
 			},
 		})
-
-		pcall(function()
-			require("which-key").add({
-				{ "<leader>u", group = "utils" },
-				{ "<leader>un", "<CMD>Navbuddy<CR>", desc = "navbuddy" },
-			})
-		end)
 	end,
 }

@@ -1,3 +1,4 @@
 return {
-    "liuchengxu/graphviz.vim"
+	"liuchengxu/graphviz.vim",
+	ft = "dot",
 }

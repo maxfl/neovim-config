@@ -4,7 +4,8 @@ return {
 	cond = function()
 		return vim.fn.has("python3")
 	end,
-	keys = { "<M-j>" },
+    lazy= false,
+	-- keys = { "<M-j>" },
 	init = function()
 		-- vim.g.UltiSnipsExpandTrigger='<Tab>'
 		vim.g.UltiSnipsExpandTrigger = "<M-j>"

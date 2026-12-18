@@ -1,6 +1,6 @@
 return {
 	"lervag/vimtex",
-    ft = "tex",
+	ft = "tex",
 	config = function()
 		--
 		-- View
