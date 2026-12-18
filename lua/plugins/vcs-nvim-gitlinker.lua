@@ -1,5 +1,19 @@
 return {
 	"linrongbin16/gitlinker.nvim",
+	keys = {
+		{
+			"<leader>gl",
+			"<CMD>GitLink<CR>",
+			desc = "copy link",
+			silent = true,
+		},
+		{
+			"<leader>gL",
+			"<CMD>GitLink!<CR>",
+			desc = "open link",
+			silent = true,
+		},
+	},
 	config = function()
 		require("gitlinker").setup({
 			router = {
@@ -37,22 +51,5 @@ return {
 				},
 			},
 		})
-		pcall(function()
-			require("which-key").add({
-				{ "<leader>g", group = "git" },
-				{
-					"<leader>gl",
-					"<CMD>GitLink<CR>",
-					desc = "copy link",
-				},
-				{
-					"<leader>gL",
-					"<CMD>GitLink!<CR>",
-					desc = "open link",
-				},
-			}, {
-				silent = true,
-			})
-		end)
 	end,
 }

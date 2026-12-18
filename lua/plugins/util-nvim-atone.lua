@@ -1,4 +1,5 @@
 return {
+    -- undo history
     "XXiaoA/atone.nvim",
     cmd = "Atone",
 	keys = {
