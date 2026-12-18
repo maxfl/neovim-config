@@ -27,8 +27,12 @@ return {
 				local compiler = vimtex.compiler
 				if compiler then
 					vim.cmd("let b:vimtex.compiler.is_running_state = b:vimtex.compiler.is_running()")
-					table.insert(status, compiler.is_running_state and "C" or "c")
-					table.insert(status, compiler.continuous == 0 and "₁" or "₊")
+					if compiler.status > 0 then
+						table.insert(status, ({ "»", "✓", "✗" })[compiler.status])
+					end
+					if compiler.is_running_state and compiler.continuous == 1 then
+						table.insert(status, "∞")
+					end
 				end
 			end
 
@@ -69,9 +73,9 @@ return {
 						fmt = function(str)
 							return (str:gsub("^[^/]+/", "←"))
 						end,
-                        cond = function(str)
-                            return str~="main"
-                        end
+						cond = function(str)
+							return str ~= "main"
+						end,
 					},
 					"diff",
 					"diagnostics",
