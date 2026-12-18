@@ -212,6 +212,7 @@ vim.keymap.set({ "n" }, "o", "g$a<CR>", noremap_silent)
 
 -- Save
 vim.keymap.set("n", "Q", "<CMD>w!<CR>", noremap)
+vim.keymap.set("n", "<F2>", "<CMD>w<CR>", noremap)
 vim.keymap.set("i", "<F2>", "<CMD>w<CR>gi", noremap)
 vim.keymap.set("i", "<S-F2>", "<CMD>w!<CR>gi", noremap)
 

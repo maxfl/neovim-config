@@ -1,3 +1,4 @@
 return {
-    'gangleri/vim-diffsaved'
+    'gangleri/vim-diffsaved',
+    keys = "<Leader>ds"
 }
