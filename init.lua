@@ -136,6 +136,8 @@ vim.cmd([[
     augroup END
 ]])
 
+vim.keymap.set("n", "<C-S-l>", "<CMD>nohlsearch<CR>", { silent = true, noremap = true })
+
 -- paths
 -- set path={'.', '../include', '../inc', '/usr/include'}
 
@@ -177,15 +179,37 @@ vim.keymap.set("n", "<leader>du", "<CMD>diffupdate<CR>", { silent = true })
 
 -- Clipboard mappings
 -- Make x, d and dd delete with no register
+vim.keymap.set("n", "x", '"_x', noremap_silent)
+vim.keymap.set("x", "x", '"_x', noremap_silent)
+vim.keymap.set("n", "d", '"_d', noremap_silent)
+vim.keymap.set("x", "d", '"_d', noremap_silent)
+vim.keymap.set("n", "dd", '"_dd', noremap_silent)
+vim.keymap.set("n", "ч", '"_x', noremap_silent)
+vim.keymap.set("x", "ч", '"_x', noremap_silent)
+vim.keymap.set("n", "в", '"_d', noremap_silent)
+vim.keymap.set("x", "в", '"_d', noremap_silent)
+vim.keymap.set("n", "вв", '"_dd', noremap_silent)
 
 -- use m (move) for deleting with register
+vim.keymap.set("n", "m", "d", noremap_silent)
+vim.keymap.set("x", "m", "d", noremap_silent)
+vim.keymap.set("n", "mm", "dd", noremap_silent)
+vim.keymap.set("n", "gm", "m", noremap_silent)
+vim.keymap.set("n", "ь", "d", noremap_silent)
+vim.keymap.set("x", "ь", "d", noremap_silent)
+vim.keymap.set("n", "ьь", "dd", noremap_silent)
+vim.keymap.set("n", "пь", "m", noremap_silent)
 
 -- yank mouse selection
+vim.keymap.set("v", "<LeftRelease>", '"*ygv', emptyopts)
 
 -- select just pasted text
 local expr = { noremap = true, expr = true }
+vim.keymap.set("n", "viy", [['`['.strpart(getregtype(), 0, 1).'`]']], expr)
 
 -- Motions
+vim.keymap.set("x", ">", ">gv", noremap_silent)
+vim.keymap.set("x", "<", "<gv", noremap_silent)
 
 vim.keymap.set({ "n" }, "^", "g^", noremap_silent)
 vim.keymap.set({ "n" }, "$", "g$", noremap_silent)
@@ -205,10 +229,15 @@ vim.keymap.set({ "n", "x" }, "пл", "k", noremap_silent)
 vim.keymap.set({ "n" }, "o", "g$a<CR>", noremap_silent)
 
 -- Pairs
+vim.keymap.set("i", "<M-Space>", "<Space><Space><Left>", noremap) -- make space before and after
+vim.keymap.set("i", "<S-Space>", "<Space><Space><Left>", noremap) -- make space before and after
+vim.keymap.set("i", "<M-BS>", "<BS><Del>", noremap) -- remove symbol before and after
 
 -- Commands
 -- Disable ex mode
 -- map("n", "Q", "<nop>", noremap)
+vim.keymap.set("i", "<T-F12>", "<nop>", noremap)
+vim.keymap.set("i", "<F12>", "<nop>", noremap)
 
 -- Save
 vim.keymap.set("n", "Q", "<CMD>w!<CR>", noremap)
@@ -217,14 +246,33 @@ vim.keymap.set("i", "<F2>", "<CMD>w<CR>gi", noremap)
 vim.keymap.set("i", "<S-F2>", "<CMD>w!<CR>gi", noremap)
 
 -- Edit new file based on a word under cursor
+vim.keymap.set("n", "<Leader>gf", "<CMD>e <cfile><CR>", noremap)
+vim.keymap.set("n", "<Leader>gF", "<CMD>tabe <cfile><CR>", noremap)
 
 -- :commands
+vim.keymap.set("n", "<Leader>:e", [[':edit '.expand("%:h")]], expr)
+vim.keymap.set("n", "<Leader>:s", [[':saveas '.expand("%")]], expr)
+vim.keymap.set("n", "<Leader>:S", [[':saveas '.expand("%:h")]], expr)
+vim.keymap.set("n", "<Leader>:w", [[':write '.expand("%")]], expr)
+vim.keymap.set("n", "<Leader>:W", [[':write '.expand("%:h")]], expr)
+vim.keymap.set("n", "<Leader>!s", [[':saveas! '.expand("%")]], expr)
+vim.keymap.set("n", "<Leader>!S", [[':saveas! '.expand("%:h")]], expr)
+vim.keymap.set("n", "<Leader>!w", [[':write! '.expand("%")]], expr)
+vim.keymap.set("n", "<Leader>!W", [[':write! '.expand("%:h")]], expr)
 vim.keymap.set("n", "<Leader>:r", function()
 	vim.cmd.restart()
 end, { desc = "restart" })
 vim.keymap.set("n", "<Leader>:e", [[':edit '.expand("%:h")]], expr)
 
 -- command line
+vim.keymap.set("c", "<c-h>", "<left>", noremap)
+vim.keymap.set("c", "<c-j>", "<down>", noremap)
+vim.keymap.set("c", "<c-k>", "<up>", noremap)
+vim.keymap.set("c", "<c-l>", "<right>", noremap)
+vim.keymap.set("c", "<c-a>", "<home>", noremap)
+vim.keymap.set("c", "<c-e>", "<end>", noremap)
+vim.keymap.set("c", "<c-x>", "<del>", noremap)
+vim.keymap.set("c", "<c-d>", "<bs>", noremap)
 
 -- Shell
 -- vim.env.SHLVL = tostring(vim.env.SHLVL and vim.env.SHLVL - 1 or 0) -- Reduce SHLVL
