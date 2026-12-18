@@ -1,6 +1,7 @@
 return {
     'jghauser/mkdir.nvim',
-    config = function() 
-        require('mkdir') 
+    event = "BufWritePre",
+    config = function()
+        require('mkdir')
     end
 }

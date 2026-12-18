@@ -8,18 +8,14 @@ return {
 		"tpope/vim-repeat",
 		"inkarkat/vim-visualrepeat",
 	},
+	keys = {
+		{ "<leader>=.", desc = "take this" },
+		{ "<leader>=>", desc = "take theirs" },
+		{ "<leader>=|", desc = "take base" },
+		{ "<leader>=<", desc = "take ours" },
+		{ "<leader>=d", desc = "take none" },
+	},
 	init = function()
 		vim.g.ConflictMotions_TakeMappingPrefix = "<Leader>="
-
-		pcall(function()
-			require("which-key").add({
-				{ "<leader>=", group = "git/conflicts" },
-				{ "<leader>=.", desc = "take this" },
-				{ "<leader>=>", desc = "take theirs" },
-				{ "<leader>=|", desc = "take base" },
-				{ "<leader>=<", desc = "take ours" },
-				{ "<leader>=d", desc = "take none" },
-			})
-		end)
 	end,
 }

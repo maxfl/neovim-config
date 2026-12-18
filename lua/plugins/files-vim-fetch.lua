@@ -1,4 +1,5 @@
 return {
     -- jump to file:line:number
-    'kopischke/vim-fetch'
+    'kopischke/vim-fetch',
+    event = "BufNewFile"
 }

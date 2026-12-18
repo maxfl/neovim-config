@@ -1,3 +1,7 @@
 return {
-    'inkarkat/vim-visualrepeat'
+    'inkarkat/vim-visualrepeat',
+    keys = {
+        {".", mode = "x"},
+        {"g.", mode = "x"},
+    }
 }

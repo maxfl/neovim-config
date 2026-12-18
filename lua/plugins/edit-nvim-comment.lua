@@ -1,10 +1,10 @@
 return {
 	"numToStr/Comment.nvim",
 	keys = {
-		{ "<Leader>c" },
-		{ "<Leader>b" },
-		{ "<Leader>cc" },
-		{ "<Leader>bc" },
+		{ "<Leader>c"  , mode = {"n", "x"}},
+		{ "<Leader>b"  , mode = {"n", "x"}},
+		{ "<Leader>cc" , mode = {"n", "x"}},
+		{ "<Leader>bc" , mode = {"n", "x"}},
 	},
 	config = function()
 		require("Comment").setup({
