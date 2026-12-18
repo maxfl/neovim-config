@@ -11,12 +11,41 @@ return {
 			desc = "Snacks picker",
 		},
 		{
+			"<C-Space>",
+			function()
+				Snacks.picker.buffers()
+			end,
+			desc = "Snacks picker",
+		},
+		{
+			"<C-p>",
+			function()
+				Snacks.picker.smart()
+			end,
+			desc = "Snacks picker",
+		},
+        {
+			"<Leader>]p",
+			function()
+				Snacks.picker.pickers()
+			end,
+			desc = "Snacks picker",
+		},
+		{
 			"<Leader>gg",
 			function()
 				Snacks.lazygit()
 			end,
 			desc = "Lazygit",
 		},
+		{
+			"<M-S-w>",
+			function()
+				Snacks.bufdelete.delete()
+			end,
+			silent = true,
+		},
+		{ "<M-C-w>", "<CMD>bdelete<CR>", silent = true },
 	},
 	---@type snacks.Config
 	opts = {
@@ -36,14 +65,14 @@ return {
 			enabled = true,
 			only_current = true,
 			char = "┊",
-            only_scope = true,
+			only_scope = true,
 			scope = {
 				char = "┊",
 				only_current = true,
 			},
 		},
 		input = {
-			enabled = true,
+			enabled = false,
 		},
 		lazygit = {
 			enabled = true,
@@ -65,6 +94,9 @@ return {
 		},
 		statuscolumn = {
 			enabled = false,
+		},
+		toggle = {
+			enabled = true,
 		},
 		words = {
 			enabled = false,

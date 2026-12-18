@@ -44,19 +44,19 @@ return {
 		pcall(function()
 			require("which-key").add({
 				{
-					"<C-p>",
+					"<C-M-p>",
 					function()
 						require("search").open({ tab_id = 5 })
 					end,
 					desc = "old files",
 				},
-				{
-					"<C-Space>",
-					function()
-						require("search").open({ tab_id = 4 })
-					end,
-					desc = "buffers",
-				},
+				-- {
+				-- 	"<C-Space>",
+				-- 	function()
+				-- 		require("search").open({ tab_id = 4 })
+				-- 	end,
+				-- 	desc = "buffers",
+				-- },
 				{ "<Leader>", group = "telescope" },
 				{
 					"<Leader>]f",

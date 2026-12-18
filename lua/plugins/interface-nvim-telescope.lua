@@ -29,7 +29,7 @@ return {
 		pcall(function()
 			require("which-key").add({
 				{ "<C-p>", "<CMD>Telescope oldfiles<CR>", desc = "old files" },
-				{ "<C-Space>", "<CMD>Telescope buffers<CR>", desc = "buffers" },
+				-- { "<C-Space>", "<CMD>Telescope buffers<CR>", desc = "buffers" },
 				{ "<Leader>]", group = "telescope" },
 				{ "<Leader>]/", "<CMD>Telescope current_buffer_fuzzy_find<CR>", desc = "fuzzy find (buffer)" },
 				{ "<Leader>]b", "<CMD>Telescope buffers<CR>", desc = "buffers" },
@@ -46,7 +46,6 @@ return {
 				{ "<Leader>]i", "<CMD>Telescope import<CR>", desc = "import" }, -- extension
 				{ "<Leader>]k", "<CMD>Telescope keymaps<CR>", desc = "keymaps" },
 				{ "<Leader>]o", "<CMD>Telescope oldfiles<CR>", desc = "old files" },
-				{ "<Leader>]p", "<CMD>Telescope projects<CR>", desc = "projects" },
 				{ "<Leader>]r", "<CMD>Telescope registers<CR>", desc = "smart_open" },
 				{ "<Leader>]s", "<CMD>Telescope smart_open<CR>", desc = "smart_open" },
 				{ "<Leader>]t", "<CMD>Telescope<CR>", desc = "telescope" },
