@@ -21,13 +21,12 @@ return {
             local vimtex = vim.b.vimtex
             if vimtex then
                 local viewer = vimtex.viewer
-                if viewer and viewer.xwin_id ~= 0 then
+                if viewer and viewer.started then
                     table.insert(status, "v")
                 end
 
                 local compiler = vimtex.compiler
                 if compiler then
-                    vim.cmd("let b:vimtex.compiler.is_running_state = b:vimtex.compiler.is_running()")
                     if compiler.continuous == 1 then
                         -- local symbols = { "↻", "☑", "☒", [0]="☐" }
                         local symbols = { "↻", "☑", "☒", [0]="☐" }

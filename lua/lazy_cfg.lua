@@ -15,10 +15,8 @@ local lazy = require("lazy")
 lazy.setup({
 	spec = {
 		{ import = "plugins" },
+		{ import = "plugins-vim" },
 		{ import = "plugins-testing" },
-		{ import = "plugins" },
-		{ import = "plugins" },
-		{ import = "plugins" },
 	},
 	concurrency = 8,
 })
