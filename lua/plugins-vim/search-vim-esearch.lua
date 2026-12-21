@@ -16,5 +16,13 @@ return {
 				{ "n", "gsd", "<CMD>call esearch#init(extend(b:esearch, sort_by_date))<cr>" },
 			},
 		}
+		vim.api.nvim_create_autocmd("User", {
+			group = vim.api.nvim_create_augroup("MyConfig", { clear = true }),
+			pattern = "esearch_win_config",
+			desc = "Esearch options",
+			callback = function()
+				vim.o.wrap = true
+			end,
+		})
 	end,
 }

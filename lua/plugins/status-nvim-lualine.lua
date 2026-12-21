@@ -16,20 +16,25 @@ return {
             local status = {}
 
             local vt_local = vim.b.vimtex_local
-            table.insert(status, vt_local and vt_local.active == 1 and "l" or "m")
-
+            local is_local = vt_local and vt_local.active == 1
             local vimtex = vim.b.vimtex
             if vimtex then
                 local viewer = vimtex.viewer
                 if viewer and viewer.started then
-                    table.insert(status, "v")
+                    -- table.insert(status, "v")
+                    -- table.insert(status, is_local and "L" or "M")
+                    table.insert(status, is_local and "̲l" or "̲m")
+                else
+                    table.insert(status, is_local and "l" or "m")
                 end
 
                 local compiler = vimtex.compiler
                 if compiler then
                     if compiler.continuous == 1 then
+                        -- local symbols = { "↻", "✓", "✗", [0]="_" }
                         -- local symbols = { "↻", "☑", "☒", [0]="☐" }
-                        local symbols = { "↻", "☑", "☒", [0]="☐" }
+                        -- local symbols = { "↻", "☑", "☒", [0]="☐" }
+                        local symbols = { "↻", "̲✓", "̲✗", [0]="_" }
                         table.insert(status, symbols[compiler.status])
                     else
                         if compiler.status > 0 then
@@ -44,8 +49,9 @@ return {
                 return ""
             end
 
-            table.insert(status, 1, "{")
-            table.insert(status, "}")
+            -- table.insert(status, 1, "")
+            -- table.insert(status, 1, "{")
+            -- table.insert(status, "}")
 
             return table.concat(status)
         end
