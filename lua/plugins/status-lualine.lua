@@ -1,3 +1,8 @@
+local my_options = {
+	truncate_lsp = true,
+	truncate_branch = true,
+}
+
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = "kyazdani42/nvim-web-devicons",
@@ -66,13 +71,13 @@ return {
 				section_separators = { left = "", right = "" },
 			},
 			extensions = {
-                "lazy",
-                "man",
-                "mason",
-                "mundo",
-                "symbols-outline",
-                "toggleterm",
-                "trouble"
+				"lazy",
+				"man",
+				"mason",
+				"mundo",
+				"symbols-outline",
+				"toggleterm",
+				"trouble",
 			},
 			sections = {
 				lualine_a = {
@@ -92,11 +97,18 @@ return {
 					{
 						"branch",
 						fmt = function(str)
-							return (str:gsub("^[^/]+/", "←"))
+                            if my_options.truncate_branch then
+                                return (str:gsub("^[^/]+/", "←"))
+                            else
+                                return str
+                            end
 						end,
 						cond = function(str)
 							return str ~= "main"
 						end,
+                        on_click = function()
+                            my_options.truncate_branch = not my_options.truncate_branch
+                        end
 					},
 					"diff",
 					"diagnostics",
@@ -130,9 +142,33 @@ return {
 					"filetype",
 					{
 						"lsp_status",
-						-- fmt = function(str)
-						--     return (str:gsub(" .*$", "→"))
-						-- end,
+						fmt = function(str)
+							if my_options.truncate_lsp then
+								local elements = {}
+								for element in str:gmatch("%S+") do
+									table.insert(elements, element)
+								end
+								local returned_elements = elements
+								if #elements > 1 then
+									returned_elements = { elements[1] }
+									local last = elements[#elements]
+									local n = #elements - 1
+									if vim.api.nvim_strwidth(last) == 1 then
+										n = n - 1
+										table.insert(returned_elements, " "..last)
+									end
+                                    if n>0 then
+                                        table.insert(returned_elements, 2, ("+%d"):format(n))
+                                    end
+								end
+								return table.concat(returned_elements)
+                            else
+                                return str
+							end
+						end,
+						on_click = function()
+                            my_options.truncate_lsp = not my_options.truncate_lsp
+						end,
 					},
 				},
 			},
