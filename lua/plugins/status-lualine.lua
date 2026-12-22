@@ -25,9 +25,7 @@ return {
 			local vimtex = vim.b.vimtex
 			if vimtex then
 				local viewer = vimtex.viewer
-				if viewer and viewer.started then
-					-- table.insert(status, "v")
-					-- table.insert(status, is_local and "L" or "M")
+				if viewer and viewer.started or viewer.xwin_id~=0 then
 					table.insert(status, is_local and "̲l" or "̲m")
 				else
 					table.insert(status, is_local and "l" or "m")
@@ -36,10 +34,6 @@ return {
 				local compiler = vimtex.compiler
 				if compiler then
 					if compiler.continuous == 1 then
-						-- local symbols = { "↻", "✓", "✗", [0]="_" }
-						-- local symbols = { "↻", "☑", "☒", [0]="☐" }
-						-- local symbols = { "↻", "☑", "☒", [0]="☐" }
-						-- local symbols = { "↻", "̲✓", "̲✗", [0]="_" }
 						local symbols = { "̲↻", "̲✓", "̲✗", [0] = "_" }
 						table.insert(status, symbols[compiler.status])
 					else
@@ -144,10 +138,7 @@ return {
 						"lsp_status",
 						fmt = function(str)
 							if my_options.truncate_lsp then
-								local elements = {}
-								for element in str:gmatch("%S+") do
-									table.insert(elements, element)
-								end
+								local elements = vim.split(str, " ")
 								local returned_elements = elements
 								if #elements > 1 then
 									returned_elements = { elements[1] }

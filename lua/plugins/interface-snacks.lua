@@ -39,6 +39,14 @@ return {
             desc = "Snacks picker",
         },
         {
+            "<Leader>]v",
+            function()
+                Snacks.picker.vimtex_toc()
+            end,
+            desc = "Snacks vimtex",
+            ft = "tex"
+        },
+        {
             "<Leader>gg",
             function()
                 Snacks.lazygit()
