@@ -1,5 +1,8 @@
 return {
     "aileot/ephemeral-diff.nvim",
     event = "VeryLazy",
-    opts = {}
+    enabled = false,
+    opts = {
+
+    }
 }
