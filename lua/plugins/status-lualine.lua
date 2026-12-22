@@ -34,7 +34,8 @@ return {
                         -- local symbols = { "↻", "✓", "✗", [0]="_" }
                         -- local symbols = { "↻", "☑", "☒", [0]="☐" }
                         -- local symbols = { "↻", "☑", "☒", [0]="☐" }
-                        local symbols = { "↻", "̲✓", "̲✗", [0]="_" }
+                        -- local symbols = { "↻", "̲✓", "̲✗", [0]="_" }
+                        local symbols = { "̲↻", "̲✓", "̲✗", [0]="_" }
                         table.insert(status, symbols[compiler.status])
                     else
                         if compiler.status > 0 then
