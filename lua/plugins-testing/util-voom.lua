@@ -4,6 +4,9 @@ return {
 		"Voom",
 		"VoomToggle",
 	},
+	keys = {
+		{ "<Leader>uv", "<CMD>VoomToggle<CR>", desc = "outline (voom)", silent = true },
+	},
 	init = function()
 		vim.g.voom_ft_modes = {
 			markdown = "markdown",
@@ -13,9 +16,6 @@ return {
 			wiki = "wiki",
 		}
 		vim.g.voom_tab_key = "<C-Tab>"
-
-		local map = vim.api.nvim_set_keymap
-		map("n", "<Leader>uv", "<CMD>VoomToggle<CR>", { silent = true })
 	end,
 	config = function()
 		vim.g.voom_tree_width = 60
