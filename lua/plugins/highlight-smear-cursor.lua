@@ -1,5 +1,8 @@
 return {
 	"sphamba/smear-cursor.nvim",
+    cond = function()
+        return vim.env.TERM~="xterm-kitty"
+    end,
 	opts = {
 		stiffness = 0.20,
 		trailing_stiffness = 0.15,

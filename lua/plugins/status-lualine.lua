@@ -2,6 +2,20 @@ local my_options = {
 	truncate_lsp = true,
 	truncate_branch = true,
 }
+local vimtex_symbols = {
+	compilation_continuous = {
+		[false] = { "»", "✓", "✗", [0] = "" },
+		[true] = { "↻̲", "✓̲", "✗̲", [0] = "_" },
+	},
+	view = {
+		[true] = { [false] = "m̲", [true] = "l̲" },
+		[false] = { [false] = "m", [true] = "l" },
+	},
+}
+if vim.env.TERM ~= "xterm-kitty" then
+	vimtex_symbols.compilation_continuous[true] = { "̲↻", "̲✓", "̲✗", [0] = "_" }
+	vimtex_symbols.view[true] = { [false] = "̲m", [true] = "̲l" }
+end
 
 return {
 	"nvim-lualine/lualine.nvim",
@@ -20,38 +34,28 @@ return {
 		local function vimtex()
 			local status = {}
 
-			local vt_local = vim.b.vimtex_local
-			local is_local = vt_local and vt_local.active == 1
-			local vimtex = vim.b.vimtex
-			if vimtex then
-				local viewer = vimtex.viewer
-				if viewer and viewer.started or viewer.xwin_id~=0 then
-					table.insert(status, is_local and "̲l" or "̲m")
-				else
-					table.insert(status, is_local and "l" or "m")
-				end
+			local bvimtex = vim.b.vimtex
+			if not bvimtex then
+				return ""
+			end
 
-				local compiler = vimtex.compiler
-				if compiler then
-					if compiler.continuous == 1 then
-						local symbols = { "̲↻", "̲✓", "̲✗", [0] = "_" }
-						table.insert(status, symbols[compiler.status])
-					else
-						if compiler.status > 0 then
-							local symbols = { "»", "✓", "✗" }
-							table.insert(status, symbols[compiler.status])
-						end
-					end
-				end
+			local vt_local = vim.b.vimtex_local
+			local is_local = vt_local and vt_local.active == 1 and true or false
+			local viewer = bvimtex.viewer
+			local viewer_started = viewer and viewer.started and true or viewer.xwin_id ~= 0
+			table.insert(status, vimtex_symbols.view[viewer_started][is_local])
+
+			local compiler = bvimtex.compiler
+			if compiler then
+				table.insert(
+                    status,
+                    vimtex_symbols.compilation_continuous[compiler.continuous == 1][compiler.status]
+				)
 			end
 
 			if #status == 0 then
 				return ""
 			end
-
-			-- table.insert(status, 1, "")
-			-- table.insert(status, 1, "{")
-			-- table.insert(status, "}")
 
 			return table.concat(status)
 		end
@@ -91,18 +95,18 @@ return {
 					{
 						"branch",
 						fmt = function(str)
-                            if my_options.truncate_branch then
-                                return (str:gsub("^[^/]+/", "←"))
-                            else
-                                return str
-                            end
+							if my_options.truncate_branch then
+								return (str:gsub("^[^/]+/", "←"))
+							else
+								return str
+							end
 						end,
 						cond = function(str)
 							return str ~= "main"
 						end,
-                        on_click = function()
-                            my_options.truncate_branch = not my_options.truncate_branch
-                        end
+						on_click = function()
+							my_options.truncate_branch = not my_options.truncate_branch
+						end,
 					},
 					"diff",
 					"diagnostics",
@@ -146,19 +150,19 @@ return {
 									local n = #elements - 1
 									if vim.api.nvim_strwidth(last) == 1 then
 										n = n - 1
-										table.insert(returned_elements, " "..last)
+										table.insert(returned_elements, " " .. last)
 									end
-                                    if n>0 then
-                                        table.insert(returned_elements, 2, ("+%d"):format(n))
-                                    end
+									if n > 0 then
+										table.insert(returned_elements, 2, ("+%d"):format(n))
+									end
 								end
 								return table.concat(returned_elements)
-                            else
-                                return str
+							else
+								return str
 							end
 						end,
 						on_click = function()
-                            my_options.truncate_lsp = not my_options.truncate_lsp
+							my_options.truncate_lsp = not my_options.truncate_lsp
 						end,
 					},
 				},
