@@ -8,33 +8,40 @@ return {
 			function()
 				Snacks.picker()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks pickers",
 		},
 		{
 			"<C-Space>",
 			function()
 				Snacks.picker.buffers()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks buffers",
 		},
 		{
 			"<C-p>",
 			function()
 				Snacks.picker.smart()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks smart",
 		},
 		{
 			"<Leader>]p",
 			function()
 				Snacks.picker.pickers()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks pickers",
 		},
 		{
 			"<Leader>]k",
 			function()
 				Snacks.picker.keymaps()
+			end,
+			desc = "Snacks picker",
+		},
+		{
+			"<Leader>]r",
+			function()
+				Snacks.picker.registers()
 			end,
 			desc = "Snacks picker",
 		},
