@@ -17,6 +17,7 @@ lazy.setup({
 		{ import = "plugins" },
 		{ import = "plugins-vim" },
 		{ import = "plugins-testing" },
+		{ import = "plugins-testing-vim" },
 	},
 	concurrency = 8,
 })

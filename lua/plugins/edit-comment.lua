@@ -42,5 +42,6 @@ return {
 
 		local ft = require("Comment.ft")
 		ft.conf = "# %s"
+		ft.kitty = "# %s"
 	end,
 }
