@@ -150,6 +150,21 @@ vim.opt.wildignore:append({ "*/.git/*", "*/.hg/*", "*/.svn/*", "*/CVS/*" })
 vim.opt.mouse = "a"
 vim.opt.mousefocus = true
 vim.opt.mousemoveevent = true
+local mouse_au_group = vim.api.nvim_create_augroup("no_focus_no_mouse", { clear = true })
+vim.api.nvim_create_autocmd("FocusLost", {
+	group = mouse_au_group,
+	callback = function(_)
+		vim.opt.mouse = ""
+	end,
+	desc = "Disable mouse on focus lost",
+})
+vim.api.nvim_create_autocmd("FocusGained", {
+	group = mouse_au_group,
+	callback = function(_)
+		vim.opt.mouse = "a"
+	end,
+	desc = "Enable mouse on focus gained",
+})
 
 require("maxfl.keymaps")
 
