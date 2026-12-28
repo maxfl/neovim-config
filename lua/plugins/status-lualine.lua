@@ -11,10 +11,41 @@ local vimtex_symbols = {
 		[true] = { [false] = "m̲", [true] = "l̲" },
 		[false] = { [false] = "m", [true] = "l" },
 	},
+	draft = "↯",
 }
 if vim.env.TERM ~= "xterm-kitty" then
 	vimtex_symbols.compilation_continuous[true] = { "̲↻", "̲✓", "̲✗", [0] = "_" }
 	vimtex_symbols.view[true] = { [false] = "̲m", [true] = "̲l" }
+end
+
+local function status_vimtex()
+	local status = {}
+
+	local bvimtex = vim.b.vimtex
+	if not bvimtex then
+		return ""
+	end
+
+	local vt_local = vim.b.vimtex_local
+	local is_local = vt_local and vt_local.active == 1 and true or false
+	local viewer = bvimtex.viewer
+	local viewer_started = viewer and viewer.started and true or viewer.xwin_id ~= 0
+	table.insert(status, vimtex_symbols.view[viewer_started][is_local])
+
+	local compiler = bvimtex.compiler
+	if compiler then
+		if vim.tbl_contains(compiler.options, "-draftmode") then
+			table.insert(status, vimtex_symbols.draft)
+		end
+
+		table.insert(status, vimtex_symbols.compilation_continuous[compiler.continuous == 1][compiler.status])
+	end
+
+	if #status == 0 then
+		return ""
+	end
+
+	return table.concat(status)
 end
 
 return {
@@ -29,35 +60,6 @@ return {
 
 		local function paste()
 			return vim.o.paste and "PASTE" or ""
-		end
-
-		local function vimtex()
-			local status = {}
-
-			local bvimtex = vim.b.vimtex
-			if not bvimtex then
-				return ""
-			end
-
-			local vt_local = vim.b.vimtex_local
-			local is_local = vt_local and vt_local.active == 1 and true or false
-			local viewer = bvimtex.viewer
-			local viewer_started = viewer and viewer.started and true or viewer.xwin_id ~= 0
-			table.insert(status, vimtex_symbols.view[viewer_started][is_local])
-
-			local compiler = bvimtex.compiler
-			if compiler then
-				table.insert(
-                    status,
-                    vimtex_symbols.compilation_continuous[compiler.continuous == 1][compiler.status]
-				)
-			end
-
-			if #status == 0 then
-				return ""
-			end
-
-			return table.concat(status)
 		end
 
 		theme = "auto"
@@ -120,9 +122,12 @@ return {
 				},
 				lualine_x = {
 					{
-						vimtex,
+						status_vimtex,
 						cond = function()
 							return vim.o.filetype == "tex"
+						end,
+						on_click = function()
+							vim.cmd.VimtexView()
 						end,
 					},
 					{
