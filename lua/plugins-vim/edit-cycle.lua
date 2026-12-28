@@ -34,6 +34,7 @@ return {
 			{ "Dec", "Nov", "Oct", "Sep", "Aug", "Jul", "Jun", "May", "Apr", "Mar", "Feb", "Jan" },
 			{ "yellow", "magenta", "cyan", "blue", "green", "red", "grey", "white", "black" },
 			{ "nine", "eight", "seven", "six", "five", "four", "three", "two", "one", "zero" },
+			{ "the", "an", "a" },
 		})
 
 		vim.fn["cycle#add_groups"]({
