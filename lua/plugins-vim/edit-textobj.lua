@@ -34,32 +34,32 @@ return {
             { "av", mode = { "x", "o" }, desc = "continuous line" },
         },
     },
-    {
-        "kana/vim-textobj-indent",
-        dependencies = "kana/vim-textobj-user",
-        keys = {
-            { "ii", mode = { "x", "o" }, desc = "indent" },
-            { "ai", mode = { "x", "o" }, desc = "indent" },
-            { "iI", mode = { "x", "o" }, desc = "indent" },
-            { "aI", mode = { "x", "o" }, desc = "indent" },
-        },
-    },
-    {
-        "jceb/vim-textobj-uri",
-        dependencies = "kana/vim-textobj-user",
-        keys = {
-            { "iU", mode = { "x", "o" }, desc = "uri" },
-            { "aU", mode = { "x", "o" }, desc = "uri" },
-        },
-    },
-    {
-        "glts/vim-textobj-indblock",
-        dependencies = "kana/vim-textobj-user",
-        keys = {
-            { "io", mode = { "x", "o" }, desc = "indent block" },
-            { "ao", mode = { "x", "o" }, desc = "indent block" },
-        },
-    },
+    -- {
+    --     "kana/vim-textobj-indent",
+    --     dependencies = "kana/vim-textobj-user",
+    --     keys = {
+    --         { "ii", mode = { "x", "o" }, desc = "indent" },
+    --         { "ai", mode = { "x", "o" }, desc = "indent" },
+    --         { "iI", mode = { "x", "o" }, desc = "indent" },
+    --         { "aI", mode = { "x", "o" }, desc = "indent" },
+    --     },
+    -- },
+    -- {
+    --     "jceb/vim-textobj-uri",
+    --     dependencies = "kana/vim-textobj-user",
+    --     keys = {
+    --         { "iU", mode = { "x", "o" }, desc = "uri" },
+    --         { "aU", mode = { "x", "o" }, desc = "uri" },
+    --     },
+    -- },
+    -- {
+    --     "glts/vim-textobj-indblock",
+    --     dependencies = "kana/vim-textobj-user",
+    --     keys = {
+    --         { "io", mode = { "x", "o" }, desc = "indent block" },
+    --         { "ao", mode = { "x", "o" }, desc = "indent block" },
+    --     },
+    -- },
     {
         "kana/vim-textobj-datetime",
         dependencies = "kana/vim-textobj-user",
@@ -92,19 +92,19 @@ return {
             vim.g.textobj_comment_no_default_key_mappings = true
         end,
         keys = {
-            { "iC", "<Plug>(textobj-comment-i)", mode = { "x", "o" }, desc = "comment" },
-            { "aC", "<Plug>(textobj-comment-a)", mode = { "x", "o" }, desc = "comment" },
+            { "Ic", "<Plug>(textobj-comment-i)", mode = { "x", "o" }, desc = "comment" },
+            { "Ac", "<Plug>(textobj-comment-a)", mode = { "x", "o" }, desc = "comment" },
         },
     },
     {
         "sgur/vim-textobj-parameter",
         dependencies = "kana/vim-textobj-user",
         keys = {
-            { "i.", mode = { "x", "o" }, desc = "parameter" },
-            { "a.", mode = { "x", "o" }, desc = "parameter" },
+            { "I@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter" },
+            { "A@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter" },
         },
         init = function()
-            vim.g.vim_textobj_parameter_mapping = "."
+            vim.g.textobj_parameter_no_default_key_mappings = true
         end,
     },
     { -- _

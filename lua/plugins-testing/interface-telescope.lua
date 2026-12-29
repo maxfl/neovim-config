@@ -14,7 +14,6 @@ return {
 			desc = "find files",
 		},
 		{ "<Leader>]g", "<CMD>Telescope live_grep<CR>", desc = "live_grep" },
-		{ "<Leader>]o", "<CMD>Telescope oldfiles<CR>", desc = "old files" },
 		{ "<Leader>]s", "<CMD>Telescope smart_open<CR>", desc = "smart_open" },
 		{ "<Leader>]t", "<CMD>Telescope<CR>", desc = "telescope" },
 	},

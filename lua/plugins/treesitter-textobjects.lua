@@ -1,51 +1,57 @@
+local keys_cfg_short = {
+	{ "f", "function" },
+	{ "b", "block" },
+	{ "@", "function" },
+	{ "c", "comment" },
+	{ "C", "class" },
+	{ "F", "frame" },
+}
+local keys_cfg = {}
+for _, cfg in ipairs(keys_cfg_short) do
+	local key, element = unpack(cfg)
+	table.insert(keys_cfg, {
+		"a" .. key,
+		function()
+			require("nvim-treesitter-textobjects.select").select_textobject(
+				("@%s.outer"):format(element),
+				"textobjects"
+			)
+		end,
+		mode = { "x", "o" },
+		desc = ("%s outer"):format(element),
+	})
+	table.insert(keys_cfg, {
+		"i" .. key,
+		function()
+			require("nvim-treesitter-textobjects.select").select_textobject(
+				("@%s.inner"):format(element),
+				"textobjects"
+			)
+		end,
+		mode = { "x", "o" },
+		desc = ("%s inner"):format(element),
+	})
+end
 return {
-    'nvim-treesitter/nvim-treesitter-textobjects',
-    dependencies = 'nvim-treesitter/nvim-treesitter',
-    config=function()
-        require'nvim-treesitter.config'.setup{
-            textobjects = {
-                select = {
-                    enable = true,
-
-                    -- Automatically jump forward to textobj, similar to targets.vim
-                    lookahead = true,
-
-                    keymaps = {
-                        -- You can use the capture groups defined in textobjects.scm
-                        ["ab"] = "@block.outer",
-                        ["ib"] = "@block.inner",
-                        ["aF"] = "@frame.outer",
-                        ["iF"] = "@frame.inner",
-                        -- ["aC"] = "@comment.outer",
-                        -- ["iC"] = "@comment.inner",
-                        ["a@"] = "@call.outer",
-                        ["i@"] = "@call.inner",
-                        -- ["a."] = "@parameter.outer",
-                        -- ["i."] = "@parameter.inner",
-                        ["af"] = "@function.outer",
-                        ["if"] = "@function.inner",
-                        ["ac"] = "@class.outer",
-                        ["ic"] = "@class.inner",
-
-                        -- -- Or you can define your own textobjects like this
-                        -- ["iF"] = {
-                            --     python = "(function_definition) @function",
-                            --     cpp = "(function_definition) @function",
-                            --     c = "(function_definition) @function",
-                            --     java = "(method_declaration) @function",
-                            -- },
-                        },
-                    },
-                },
-                -- swap = {
-                --     enable = true,
-                --     swap_next = {
-                --         ["<leader>a"] = "@parameter.inner",
-                --     },
-                --     swap_previous = {
-                --         ["<leader>A"] = "@parameter.inner",
-                --     },
-                -- },
-            }
-        end
-    }
+	"nvim-treesitter/nvim-treesitter-textobjects",
+	dependencies = "nvim-treesitter/nvim-treesitter",
+	keys = keys_cfg,
+	config = function()
+		require("nvim-treesitter.config").setup({
+			textobjects = {
+				select = {
+					-- Automatically jump forward to textobj, similar to targets.vim
+					lookahead = true,
+					selection_modes = {
+						-- You can use the capture groups defined in textobjects.scm
+						-- ["@block.outer"] = "b",
+						-- ["@frame.outer"] = "F",
+						-- ["@call.outer"] = "@",
+						-- ["@function.outer"] = "f",
+						-- ["@class.outer"] = "c",
+					},
+				},
+			},
+		})
+	end,
+}

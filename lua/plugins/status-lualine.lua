@@ -34,10 +34,6 @@ local function status_vimtex()
 
 	local compiler = bvimtex.compiler
 	if compiler then
-		if vim.tbl_contains(compiler.options, "-draftmode") then
-			table.insert(status, vimtex_symbols.draft)
-		end
-
 		table.insert(status, vimtex_symbols.compilation_continuous[compiler.continuous == 1][compiler.status])
 	end
 

@@ -7,31 +7,6 @@ return {
 			"<CMD>let b:vimtex.compiler.continuous=!b:vimtex.compiler.continuous<CR>:let b:vimtex.compiler.continuous<CR>",
 			desc = "toggle continuous compilation",
 		},
-		{
-			"<localleader>lud",
-			-- function()
-			--     local bvimtex = vim.b.vimtex
-			--     local copts = bvimtex and bvimtex.compiler.options
-			--     if vim.tbl_contains(copts, "-draftmode") then
-			--         vim.cmd([[call remove(b:vimtex.compiler.options, index(b:vimtex.compiler.options, "-draftmode"))]])
-			--     else
-			--         vim.cmd([[call add(b:vimtex.compiler.options, "-draftmode")]])
-			--     end
-			-- end,
-			function()
-				vim.cmd([[
-                    if exists("b:vimtex.compiler.options")
-                        let idx = index(b:vimtex.compiler.options, "-draftmode")
-                        if idx >= 0
-                            call remove(b:vimtex.compiler.options, idx)
-                        else
-                            call add(b:vimtex.compiler.options, "-draftmode")
-                        endif
-                    endif
-                ]])
-			end,
-			desc = "toggle draft mode",
-		},
 		{ "<localleader>lL", "<plug>(vimtex-compile-ss)", noremap = true, desc = "single compile" },
 	},
 	config = function()

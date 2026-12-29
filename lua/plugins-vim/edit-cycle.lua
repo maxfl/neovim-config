@@ -34,7 +34,6 @@ return {
 			{ "Dec", "Nov", "Oct", "Sep", "Aug", "Jul", "Jun", "May", "Apr", "Mar", "Feb", "Jan" },
 			{ "yellow", "magenta", "cyan", "blue", "green", "red", "grey", "white", "black" },
 			{ "nine", "eight", "seven", "six", "five", "four", "three", "two", "one", "zero" },
-			{ "the", "an", "a" },
 		})
 
 		vim.fn["cycle#add_groups"]({
@@ -73,6 +72,8 @@ return {
 			{ { "and", "or" }, "match_word", 1 },
 			{ { "disable", "enable" }, "match_word", 1 },
 			{ { "disabled", "enabled" }, "match_word", 1 },
+			{ { "the", "an", "a" }, "match_word", 1 },
+			{ { "are", "is" }, "match_word", 1 },
 		})
 
 		vim.fn["cycle#add_groups"]({ { { "{:}", "(:)" }, "sub_pairs" } })
@@ -140,19 +141,37 @@ return {
 				"match_case",
 			},
 			{
-				{ [=[\left[:\right]]=], [=[\big[:\big]]=], [=[\Big[:\Big]]=], [=[\bigg[:\bigg]]=], [=[\Bigg[:\Bigg]]=] },
+				{
+					[=[\left[:\right]]=],
+					[=[\big[:\big]]=],
+					[=[\Big[:\Big]]=],
+					[=[\bigg[:\bigg]]=],
+					[=[\Bigg[:\Bigg]]=],
+				},
 				"sub_pairs",
 				"hard_case",
 				"match_case",
 			},
 			{
-				{ [[\left\{:\right\}]], [[\big\{:\big\}]], [[\Big\{:\Big\}]], [[\bigg\{:\bigg\}]], [[\Bigg\{:\Bigg\}]] },
+				{
+					[[\left\{:\right\}]],
+					[[\big\{:\big\}]],
+					[[\Big\{:\Big\}]],
+					[[\bigg\{:\bigg\}]],
+					[[\Bigg\{:\Bigg\}]],
+				},
 				"sub_pairs",
 				"hard_case",
 				"match_case",
 			},
 			{
-				{ [[\left\l:\right\r]], [[\big\l:\big\r]], [[\Big\l:\Big\r]], [[\bigg\l:\bigg\r]], [[\Bigg\l:\Bigg\r]] },
+				{
+					[[\left\l:\right\r]],
+					[[\big\l:\big\r]],
+					[[\Big\l:\Big\r]],
+					[[\bigg\l:\bigg\r]],
+					[[\Bigg\l:\Bigg\r]],
+				},
 				"sub_pairs",
 				"hard_case",
 				"match_case",

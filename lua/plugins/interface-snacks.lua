@@ -36,14 +36,21 @@ return {
 			function()
 				Snacks.picker.keymaps()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks keymaps",
+		},
+		{
+			"<Leader>]o",
+			function()
+				Snacks.picker.recent()
+			end,
+			desc = "Snacks recent",
 		},
 		{
 			"<Leader>]r",
 			function()
 				Snacks.picker.registers()
 			end,
-			desc = "Snacks picker",
+			desc = "Snacks registers",
 		},
 		{
 			"<Leader>]v",
