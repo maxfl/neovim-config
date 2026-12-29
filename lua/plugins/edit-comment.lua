@@ -1,9 +1,9 @@
 return {
 	"numToStr/Comment.nvim",
 	keys = {
-		{ "<Leader>c"  , mode = "x"},
+		-- { "<Leader>c"  , mode = "x"},
 		{ "<Leader>b"  , mode = "x"},
-		{ "<Leader>cc" , mode = "n"},
+		-- { "<Leader>cc" , mode = "n"},
 		{ "<Leader>bc" , mode = "n"},
 	},
 	config = function()

@@ -50,8 +50,11 @@ return {
 	enabled = true,
 	lazy = false,
 	config = function()
-		local function keymap()
+		local function status_keymap()
 			return vim.o.iminsert > 0 and vim.o.keymap:sub(1, 2) or ""
+		end
+		local function status_spell()
+			return vim.o.spell and "§" or ""
 		end
 
 		local function paste()
@@ -82,8 +85,9 @@ return {
 						fmt = function(str)
 							return str:sub(1, 1)
 						end,
+						padding = 0,
 					},
-					keymap,
+					status_keymap,
 					{
 						paste,
 						color = { fg = "red", gui = "bold" },
@@ -139,6 +143,7 @@ return {
 						end,
 					},
 					"filetype",
+					status_spell,
 					{
 						"lsp_status",
 						fmt = function(str)

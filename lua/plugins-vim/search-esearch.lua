@@ -6,7 +6,7 @@ return {
 	config = function()
 		vim.g.esearch = {
 			root_markers = {},
-            case = "smart",
+			case = "smart",
 			win_map = {
 				{ "n", "yf", "<CMD>call setreg(esearch#util#clipboard_reg(), b:esearch.filename())<cr>" },
 				{ "n", "t", '<CMD>call b:esearch.open("NewTabdrop")<cr>' },
@@ -25,5 +25,11 @@ return {
 				vim.o.wrap = true
 			end,
 		})
+		vim.cmd([[
+             let g:sort_by_path = {'adapters': {'rg': {'options': '--sort path'}}}
+             let g:sort_by_date = {'adapters': {'rg': {'options': '--sort modified'}}}
+             let g:to_quickfix = {'out': 'qflist'}
+             let g:AddAfter = {n -> {'after': b:esearch.after + n, 'backend': 'system'}}
+        ]])
 	end,
 }
