@@ -6,6 +6,7 @@ return {
 	config = function()
 		vim.g.esearch = {
 			root_markers = {},
+            case = "smart",
 			win_map = {
 				{ "n", "yf", "<CMD>call setreg(esearch#util#clipboard_reg(), b:esearch.filename())<cr>" },
 				{ "n", "t", '<CMD>call b:esearch.open("NewTabdrop")<cr>' },

@@ -2,8 +2,8 @@ return {
     { -- &
         "kana/vim-textobj-user",
         keys = {
-            { "i&", mode = { "x", "o" }, desc="tex table cell" },
-            { "a&", mode = { "x", "o" }, desc="tex table cell" },
+            { "i&", mode = { "x", "o" }, desc="tex table cell", ft="tex" },
+            { "a&", mode = { "x", "o" }, desc="tex table cell", ft="tex" },
         },
         config = function()
             vim.fn["textobj#user#plugin"]("mylatex", {
@@ -60,20 +60,20 @@ return {
     --         { "ao", mode = { "x", "o" }, desc = "indent block" },
     --     },
     -- },
-    {
-        "kana/vim-textobj-datetime",
-        dependencies = "kana/vim-textobj-user",
-        keys = {
-            { "ida", mode = { "x", "o" }, desc = "date" },
-            { "ada", mode = { "x", "o" }, desc = "date" },
-            { "idf", mode = { "x", "o" }, desc = "date" },
-            { "adf", mode = { "x", "o" }, desc = "date" },
-            { "idt", mode = { "x", "o" }, desc = "date" },
-            { "adt", mode = { "x", "o" }, desc = "date" },
-            { "idz", mode = { "x", "o" }, desc = "date" },
-            { "adz", mode = { "x", "o" }, desc = "date" },
-        },
-    },
+    -- {
+    --     "kana/vim-textobj-datetime",
+    --     dependencies = "kana/vim-textobj-user",
+    --     keys = {
+    --         { "ida", mode = { "x", "o" }, desc = "date" },
+    --         { "ada", mode = { "x", "o" }, desc = "date" },
+    --         { "idf", mode = { "x", "o" }, desc = "date" },
+    --         { "adf", mode = { "x", "o" }, desc = "date" },
+    --         { "idt", mode = { "x", "o" }, desc = "date" },
+    --         { "adt", mode = { "x", "o" }, desc = "date" },
+    --         { "idz", mode = { "x", "o" }, desc = "date" },
+    --         { "adz", mode = { "x", "o" }, desc = "date" },
+    --     },
+    -- },
     {
         "kana/vim-textobj-entire",
         dependencies = "kana/vim-textobj-user",
@@ -92,6 +92,8 @@ return {
             vim.g.textobj_comment_no_default_key_mappings = true
         end,
         keys = {
+            { "ic", "<Plug>(textobj-comment-i)", mode = { "x", "o" }, desc = "comment", ft={"python", "lua", "cpp"} },
+            { "ac", "<Plug>(textobj-comment-a)", mode = { "x", "o" }, desc = "comment", ft={"python", "lua", "cpp"} },
             { "Ic", "<Plug>(textobj-comment-i)", mode = { "x", "o" }, desc = "comment" },
             { "Ac", "<Plug>(textobj-comment-a)", mode = { "x", "o" }, desc = "comment" },
         },
@@ -100,8 +102,8 @@ return {
         "sgur/vim-textobj-parameter",
         dependencies = "kana/vim-textobj-user",
         keys = {
-            { "I@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter" },
-            { "A@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter" },
+            { "I@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter", ft={"python", "lua", "cpp"} },
+            { "A@", "<Plug>(textobj-parameter-i)", mode = { "x", "o" }, desc = "parameter", ft={"python", "lua", "cpp"} },
         },
         init = function()
             vim.g.textobj_parameter_no_default_key_mappings = true

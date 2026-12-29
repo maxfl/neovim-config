@@ -2,7 +2,7 @@ local keys_cfg_short = {
 	{ "f", "function" },
 	{ "b", "block" },
 	{ "@", "function" },
-	{ "c", "comment" },
+	-- { "c", "comment" },
 	{ "C", "class" },
 	{ "F", "frame" },
 }

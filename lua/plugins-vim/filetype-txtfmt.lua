@@ -1,3 +1,4 @@
 return {
-    'bpstahlman/txtfmt'
+    'bpstahlman/txtfmt',
+    ft = "txtfmt"
 }

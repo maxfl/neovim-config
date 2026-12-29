@@ -1,3 +1,4 @@
 return {
-    "vim-scripts/txt.vim"
+    "vim-scripts/txt.vim",
+    ft = "txt"
 }
