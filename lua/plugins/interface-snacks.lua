@@ -3,78 +3,22 @@ return {
 	priority = 1000,
 	lazy = false,
 	keys = {
-		{
-			"<C-M-Space>",
-			function()
-				Snacks.picker()
-			end,
-			desc = "Snacks pickers",
-		},
-		{
-			"<C-Space>",
-			function()
-				Snacks.picker.buffers()
-			end,
-			desc = "Snacks buffers",
-		},
-		{
-			"<C-p>",
-			function()
-				Snacks.picker.smart()
-			end,
-			desc = "Snacks smart",
-		},
-		{
-			"<Leader>]p",
-			function()
-				Snacks.picker.pickers()
-			end,
-			desc = "Snacks pickers",
-		},
-		{
-			"<Leader>]k",
-			function()
-				Snacks.picker.keymaps()
-			end,
-			desc = "Snacks keymaps",
-		},
-		{
-			"<Leader>]o",
-			function()
-				Snacks.picker.recent()
-			end,
-			desc = "Snacks recent",
-		},
-		{
-			"<Leader>]r",
-			function()
-				Snacks.picker.registers()
-			end,
-			desc = "Snacks registers",
-		},
-		{
-			"<Leader>]v",
-			function()
-				Snacks.picker.vimtex_toc()
-			end,
-			desc = "Snacks vimtex",
-			ft = "tex",
-		},
-		{
-			"<Leader>gg",
-			function()
-				Snacks.lazygit()
-			end,
-			desc = "Lazygit",
-		},
-		{
-			"<M-S-w>",
-			function()
-				Snacks.bufdelete.delete()
-			end,
-			silent = true,
-		},
-		{ "<M-C-w>", "<CMD>bdelete<CR>", silent = true },
+		{"<C-M-Space>", function()Snacks.picker()end, desc = "Snacks pickers"},
+		{"<C-Space>", function()Snacks.picker.buffers()end, desc = "Snacks buffers"},
+		{"<C-p>", function()Snacks.picker.smart()end, desc = "Snacks smart"},
+		{"<Leader>]c", function()Snacks.picker.commands()end, desc = "Snacks commands"},
+		{"<Leader>]p", function()Snacks.picker.pickers()end, desc = "Snacks pickers"},
+		{"<Leader>]k", function()Snacks.picker.keymaps()end, desc = "Snacks keymaps"},
+		{"<Leader>]o", function()Snacks.picker.recent()end, desc = "Snacks recent"},
+		{"<Leader>]r", function()Snacks.picker.registers()end, desc = "Snacks registers"},
+		{"<Leader>]l", function()Snacks.picker.lines()end, desc = "Snacks lines"},
+		{"<Leader>]f", function()Snacks.picker.files()end, desc = "Snacks files"},
+		{"<Leader>]g", function()Snacks.picker.grep()end, desc = "Snacks grep"},
+		{"<Leader>]G", function()Snacks.picker.grep_buffers()end, desc = "Snacks grep buffers"},
+		{"<Leader>]v", function()Snacks.picker.vimtex_toc()end, desc = "Snacks vimtex", ft = "tex"},
+		{"<Leader>gg", function()Snacks.lazygit()end, desc = "Lazygit"},
+		{"<M-S-w>", function()Snacks.bufdelete.delete()end, silent = true},
+		{"<M-C-w>", "<CMD>bdelete<CR>", silent = true},
 	},
 	config = function()
 		require("snacks").setup({

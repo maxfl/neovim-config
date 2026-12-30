@@ -1,5 +1,9 @@
+local argv = vim.v.argv
+local is_lazy = not (vim.tbl_contains(argv, "--headless") and argv[#argv]:match("^VimtexInverseSearch"))
+
 return {
 	"lervag/vimtex",
+	lazy = is_lazy,
 	ft = "tex",
 	keys = {
 		{

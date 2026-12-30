@@ -4,18 +4,6 @@ return {
 	-- priority = 60,
 	keys = {
 		{ "<Leader>]/", "<CMD>Telescope current_buffer_fuzzy_find<CR>", desc = "fuzzy find (buffer)" },
-		{ "<Leader>]b", "<CMD>Telescope buffers<CR>", desc = "buffers" },
-		{ "<Leader>]c", "<CMD>Telescope commands<CR>", desc = "commands" },
-		{
-			"<Leader>]f",
-			function()
-				require("telescope.builtin").find_files()
-			end,
-			desc = "find files",
-		},
-		{ "<Leader>]g", "<CMD>Telescope live_grep<CR>", desc = "live_grep" },
-		{ "<Leader>]s", "<CMD>Telescope smart_open<CR>", desc = "smart_open" },
-		{ "<Leader>]t", "<CMD>Telescope<CR>", desc = "telescope" },
 	},
 	config = function()
 		local actions = require("telescope.actions")

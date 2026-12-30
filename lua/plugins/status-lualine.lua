@@ -54,7 +54,7 @@ return {
 			return vim.o.iminsert > 0 and vim.o.keymap:sub(1, 2) or ""
 		end
 		local function status_spell()
-			return vim.o.spell and "§" or ""
+			return vim.o.spell and "¶" or ""
 		end
 
 		local function paste()

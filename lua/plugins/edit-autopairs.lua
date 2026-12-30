@@ -12,9 +12,9 @@ return {
 		-- General rules
 		--]
 		npairs.add_rules({
-			Rule("`", "`", { "markdown", "bash", "vimwiki", "rmarkdown", "pandoc" })
+			Rule("`", "`", { "-tex", "-latex" })
 				:with_move(cond.move_right())
-                :with_pair(cond.not_add_quote_inside_quote())
+				:with_pair(cond.not_add_quote_inside_quote()),
 		})
 
 		--[
